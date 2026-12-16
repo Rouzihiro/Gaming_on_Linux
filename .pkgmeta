@@ -1,3 +1,4 @@
 package-as: Rey-UI
 move-folders:
   Rey-UI/WoW-AddOns/Rey-UI: Rey-UI
+  Rey-UI/WoW-AddOns/FocusFrame: FocusFrame
