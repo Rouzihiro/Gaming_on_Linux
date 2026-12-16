@@ -30,6 +30,8 @@ This addon aims to preserve the blizzard look/design but with a modern touch, so
   <img src="https://i.imgur.com/qbfhrFr.png" style="width:100%">
   <img src="https://i.imgur.com/ujAVvQ9.png" style="width:100%">
 </div>
+
+
 <img src="https://i.imgur.com/eUQKn0T.png" align="center">
 
 ## Features
