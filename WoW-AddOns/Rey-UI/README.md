@@ -19,7 +19,6 @@ This addon aims to preserve the blizzard look/design but with a modern touch, so
 
 <img src="https://i.imgur.com/s3PJ4Z4.png" align="right" width="48%">
 <img src="https://i.imgur.com/7wnHxOw.png" width="48%">
-<img src="https://i.imgur.com/CvA4p9c.png" align="right" width="48%">
 <img src="https://i.imgur.com/Pa58jJI.png" width="48%">
 
 <img src="https://i.imgur.com/xhJFI08.png" align="right" width="48%">
@@ -62,7 +61,6 @@ All the components work independently and the user can choose to disable anythin
 ### Castbar
 - Player and enemy castbars
 - Modify size/color and placement
-- TODO: Option to show latency modification + show spell icon next to the bar
 ### Loot & Roll
 - Compact designed loot and roll frames with quality borders
 - See what your allies rolled by hovering over the "need, greed or pass" -buttons
