@@ -16,7 +16,6 @@ This addon aims to preserve the blizzard look/design but with a modern touch, so
 
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
   <img src="https://i.imgur.com/hSGbk0m.png" style="width:40%">
-  <img src="https://i.imgur.com/scZmqWO.png" style="width:40%">
   <img src="https://i.imgur.com/sFAAYis.png" style="width:40%">
   <img src="https://i.imgur.com/s3PJ4Z4.png" style="width:40%">
   <img src="https://i.imgur.com/7wnHxOw.png" style="width:40%">
