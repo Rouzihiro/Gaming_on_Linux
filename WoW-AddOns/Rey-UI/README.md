@@ -26,7 +26,7 @@ This addon aims to preserve the blizzard look/design but with a modern touch, so
 <img src="https://i.imgur.com/AQ86XrM.png" align="right" width="48%">
 <img src="https://i.imgur.com/K0Pv46b.png" width="48%">
 
-<img src="https://imgur.com/ujAVvQ9.png" align="right" width="48%">
+<img src="https://imgur.com/eKY9Mo7.png" align="right" width="48%">
 <img src="https://imgur.com/zPzAD2M.png" width="48%">
 <img src="https://imgur.com/qbfhrFr.png" align="right" width="48%">
 <img src="https://imgur.com/PLACEHOLDER4.png" width="48%">
