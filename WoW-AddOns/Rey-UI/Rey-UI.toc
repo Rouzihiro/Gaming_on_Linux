@@ -30,7 +30,6 @@ libs\libunitscan.lua
 
 # components
 components\zOptions.lua
-components\zCalc.lua
 components\zActionbars.lua
 components\zKeybind.lua
 components\zCooldowns.lua

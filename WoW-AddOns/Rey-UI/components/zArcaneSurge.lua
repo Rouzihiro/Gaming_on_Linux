@@ -7,7 +7,8 @@ zUI:RegisterComponent("zArcaneSurge", function ()
 local ICON = "Interface\\Icons\\INV_Enchant_EssenceMysticalLarge"
 local SURGE_TIME = 4 -- seconds the surge stays active
 
-local activeSurge = false
+activeSurge = false
+setglobal("activeSurge", false)
 local surgeTimer = 0
 local actionSlot = nil
 
@@ -101,11 +102,13 @@ end
 
 local function ActivateIcon()
 	activeSurge = true
+	setglobal("activeSurge", true)
 	surgeTimer = SURGE_TIME -- always reset the timer
 end
 
 local function DeactivateIcon()
 	activeSurge = false
+	setglobal("activeSurge", false)
 	surgeBar:SetValue(0)
 end
 

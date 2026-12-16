@@ -8,6 +8,7 @@ This addon aims to preserve the blizzard look/design but with a modern touch, so
 - Healcomm support, https://github.com/Aviana/HealComm --->
 - MobHealth support, http://addons.us.to/addon/mobhealth
 - TurtleMail
+- SuperMacro (Arcane Surge proc can be read from macros, see Mage section)
 
 ## Screenshots
 
@@ -71,6 +72,26 @@ All the components work independently and the user can choose to disable anythin
 - Coordinates
 - Pins can be places with "Shift-click" possible to add notes to pin as well
 - TODO: doesnt save pins over sessions yet
+### Mage
+- **Arcane Surge proc tracker** (Turtle WoW): shows an icon when Arcane Surge becomes usable after a resisted spell
+- Surge duration bar under the icon and cooldown bar + timer above it
+- Icon only appears when Arcane Surge is on one of your action bars
+- Movable: type `/lockicon` to unlock, then hold Shift and drag. Type `/lockicon` again to lock. The position is saved
+- Macro support: the proc state is exposed as the global variable `activeSurge` (`true` while the proc is active), so SuperMacro / Lua macros can react to it, for example:
+
+```lua
+function SmartFrostbolt()
+    if not IsAltKeyDown() then
+        CastSpellByName("Frostbolt")
+        return
+    end
+    if activeSurge then
+        CastSpellByName("Arcane Surge")
+    else
+        CastSpellByName("Frostbolt(Rank 1)")
+    end
+end
+```
 ### Quality of Life
 - Instacast spells on key down instead of key up
 - Range indication on each spell with clear red tinted ability icons when out of range
@@ -91,12 +112,21 @@ All the components work independently and the user can choose to disable anythin
 - /zui - Open zUI configs
 - /kb - Go into keybind mode (hover mouse over button and press key to set)
 - /rl - Reload addons
+- /lockicon - Lock/unlock the Arcane Surge icon for moving (mages)
+
+## Changelog
+### 0.2.9
+- Added: Arcane Surge proc tracker component for mages, ported from the standalone ArcaneSurgeWarning addon and integrated into the UI (icon, surge duration bar, cooldown bar and text, saved position)
+- Added: `activeSurge` is now readable from SuperMacro / Lua macros
+- Fixed: visibility issues in the RingMenu
+- Removed: calculator
 
 ## Heritage
-This addon started out as a fork of Shagu's pfUI. The general idea at first was just to tweak some things to have it look exactly as I wanted, and as time moved on I started to add other features with the purpose of having the most crucial features under the same "roof" and as light-weight as possible. I've always wanted to preserve the blizzard UI in some ways and I really liked the look of Modernist's modUI which is the foundation of the art decisions made here. So these guys deserve a big thank you because they are the reason this addon exist! Please check out their work and leave a star www.gitlab.com/Shagu , www.github.com/obble
+This addon started out as a fork of Ko0z zUI. The general idea at first was just to tweak some things to have it look exactly as I wanted, and as time moved on I started to add other features with the purpose of having the most crucial features under the same "roof" and as light-weight as possible. I've always wanted to preserve the blizzard UI in some ways.
+
 ## Special thanks to
+Ko0z, https://github.com/Ko0z/zUI
 Shagu, www.gitlab.com/Shagu
 Modernist, www.github.com/obble
 EinBaum, www.github.com/EinBaum
 millanzarreta, Kouri82 https://wow.curseforge.com/projects/losecontrol
-MrFIXIT, https://www.curseforge.com/wow/addons/xcalc
