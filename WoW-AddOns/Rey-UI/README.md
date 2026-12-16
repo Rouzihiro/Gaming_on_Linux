@@ -15,23 +15,21 @@ This addon aims to preserve the blizzard look/design but with a modern touch, so
 <img src="https://github.com/user-attachments/assets/ff88f139-0a02-41df-8287-e51d3fbb4a18" align="right" width="48%">
 
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-  <img src="https://i.imgur.com/hSGbk0m.png" style="width:50%">
-  <img src="https://i.imgur.com/scZmqWO.png" style="width:50%">
-  <img src="https://i.imgur.com/sFAAYis.png" style="width:50%">
-  <img src="https://i.imgur.com/s3PJ4Z4.png" style="width:50%">
-  <img src="https://i.imgur.com/7wnHxOw.png" style="width:50%">
-  <img src="https://i.imgur.com/Pa58jJI.png" style="width:50%">
-  <img src="https://i.imgur.com/xhJFI08.png" style="width:50%">
-  <img src="https://i.imgur.com/MhNVPyl.png" style="width:50%">
-  <img src="https://i.imgur.com/AQ86XrM.png" style="width:50%">
-  <img src="https://i.imgur.com/K0Pv46b.png" style="width:50%">
-  <img src="https://i.imgur.com/eKY9Mo7.png" style="width:50%">
-  <img src="https://i.imgur.com/zPzAD2M.png" style="width:50%">
-  <img src="https://i.imgur.com/qbfhrFr.png" style="width:50%">
-  <img src="https://i.imgur.com/ujAVvQ9.png" style="width:50%">
+  <img src="https://i.imgur.com/hSGbk0m.png" style="width:100%">
+  <img src="https://i.imgur.com/scZmqWO.png" style="width:100%">
+  <img src="https://i.imgur.com/sFAAYis.png" style="width:100%">
+  <img src="https://i.imgur.com/s3PJ4Z4.png" style="width:100%">
+  <img src="https://i.imgur.com/7wnHxOw.png" style="width:100%">
+  <img src="https://i.imgur.com/Pa58jJI.png" style="width:100%">
+  <img src="https://i.imgur.com/xhJFI08.png" style="width:100%">
+  <img src="https://i.imgur.com/MhNVPyl.png" style="width:100%">
+  <img src="https://i.imgur.com/AQ86XrM.png" style="width:100%">
+  <img src="https://i.imgur.com/K0Pv46b.png" style="width:100%">
+  <img src="https://i.imgur.com/eKY9Mo7.png" style="width:100%">
+  <img src="https://i.imgur.com/zPzAD2M.png" style="width:100%">
+  <img src="https://i.imgur.com/qbfhrFr.png" style="width:100%">
+  <img src="https://i.imgur.com/ujAVvQ9.png" style="width:100%">
 </div>
-
-
 <img src="https://i.imgur.com/eUQKn0T.png" align="center">
 
 ## Features
