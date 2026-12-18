@@ -11,7 +11,7 @@ if not FocusFrame or not Focus then return end
 local compact = (C.unitframes.compactmode == "1")
 local dark = (C.global.darkmode == "1")
 
-local iconPath = "Interface\\Addons\\zUI\\img\\UI-CLASSES-CIRCLES.tga"
+local iconPath = "Interface\\Addons\\Rey-UI\\img\\UI-CLASSES-CIRCLES.tga"
 local CLASS_BUTTONS = {
 	["HUNTER"] = {0,0.25,0.25,0.5}, ["WARRIOR"] = {0,0.25,0,0.25}, ["ROGUE"] = {0.49609375,0.7421875,0,0.25},
 	["MAGE"] = {0.25,0.49609375,0,0.25}, ["PRIEST"] = {0.49609375,0.7421875,0.25,0.5}, ["WARLOCK"] = {0.7421875,0.98828125,0.25,0.5},
@@ -43,8 +43,7 @@ local function GetTexturePath()
 			suffix = "-Rare"
 		end
 	end
-
-	return "Interface\\Addons\\zUI\\img\\unitframe\\" .. prefix .. "-TargetingFrame" .. suffix
+  return "Interface\\Addons\\Rey-UI\\img\\unitframe\\" .. prefix .. "-TargetingFrame" .. suffix
 end
 
 local function ApplyTexture()

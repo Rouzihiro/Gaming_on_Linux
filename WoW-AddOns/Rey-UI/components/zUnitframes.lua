@@ -1,18 +1,18 @@
 zUI:RegisterComponent("zUnitframes", function ()
 	zUI.zUnitframes = CreateFrame("Frame", "zUnitframes", UIParent);
-	
+
 	for _, v in pairs({ PlayerFrame, TargetFrame, PartyMemberFrame1 }) do
-        v:SetUserPlaced(true) 
-        v:SetMovable(true) 
+        v:SetUserPlaced(true)
+        v:SetMovable(true)
         v:EnableMouse(true)
 
-        v:SetScript('OnDragStart', function() 
-            if IsShiftKeyDown() then 
-                this:StartMoving() 
-            end 
+        v:SetScript('OnDragStart', function()
+            if IsShiftKeyDown() then
+                this:StartMoving()
+            end
         end)
 
-        v:SetScript('OnDragStop',  function() 
+        v:SetScript('OnDragStop',  function()
             this:StopMovingOrSizing()
         end)
 
@@ -20,14 +20,14 @@ zUI:RegisterComponent("zUnitframes", function ()
     end
 
 	function zHealthBar_OnValueChanged(value, smooth)
-		if (this == PlayerFrameHealthBar ) then 
+		if (this == PlayerFrameHealthBar ) then
 			if (C.unitframes.playerclasscolor == "1") then
 				this:SetStatusBarColor(UnitColor("player"));
 			else
 				this:SetStatusBarColor(0,1,0);
 			end
 
-		elseif (this == TargetFrameHealthBar ) then 
+		elseif (this == TargetFrameHealthBar ) then
 				this:SetStatusBarColor(UnitColor("target"));
 		end
 	end
@@ -43,15 +43,15 @@ zUI:RegisterComponent("zUnitframes", function ()
 		local classification = UnitClassification("target");
 
 		if (C.global.darkmode == "1") then
-			if (C.unitframes.compactmode == "1") then 
+			if (C.unitframes.compactmode == "1") then
 				UnitFramesImproved_SetTexture(TargetFrameTexture, "DarkCompactUI"); -- DARK COMPACT FRAMES
-			else 
+			else
 				UnitFramesImproved_SetTexture(TargetFrameTexture, "darkUI"); -- DARK EXTENDED FRAMES
 			end
 		else
-			if (C.unitframes.compactmode == "1") then 
+			if (C.unitframes.compactmode == "1") then
 				UnitFramesImproved_SetTexture(TargetFrameTexture, "compactUI"); -- LIGHT COMPACT FRAMES
-			else 
+			else
 				UnitFramesImproved_SetTexture(TargetFrameTexture, "UI"); -- LIGHT EXTENDED FRAMES
 			end
 		end
@@ -61,22 +61,22 @@ zUI:RegisterComponent("zUnitframes", function ()
 	function UnitFramesImproved_SetTexture(frame, type)
 		local classification = UnitClassification("target");
 		if ( classification == "worldboss" ) then
-			frame:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\" .. type .. "-TargetingFrame-Elite");
+			frame:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\" .. type .. "-TargetingFrame-Elite");
 		elseif ( classification == "rareelite"  ) then
-			frame:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\" .. type .. "-TargetingFrame-Rare-Elite");
+			frame:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\" .. type .. "-TargetingFrame-Rare-Elite");
 		elseif ( classification == "elite"  ) then
-			frame:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\" .. type .. "-TargetingFrame-Elite");
+			frame:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\" .. type .. "-TargetingFrame-Elite");
 		elseif ( classification == "rare"  ) then
-			frame:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\" .. type .. "-TargetingFrame-Rare");
+			frame:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\" .. type .. "-TargetingFrame-Rare");
 		else
-			frame:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\" .. type .. "-TargetingFrame");
+			frame:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\" .. type .. "-TargetingFrame");
 		end
 	end
 
 	function zPetFrame_OnUpdate(elapsed)
 		if (C.unitframes.improvedpet == "1") then
             -- no need to set texture every frame? Edit: Even Blizzard original UI set this every update..
-			PetFrameTexture:SetTexture("Interface\\TargetingFrame\\UI-TargetofTargetFrame"); 
+			PetFrameTexture:SetTexture("Interface\\TargetingFrame\\UI-TargetofTargetFrame");
 			if (C.unitframes.hide_pet_happiness_icon == "1") then
                 PetFrameHappiness:Hide()
             else
@@ -97,19 +97,19 @@ zUI:RegisterComponent("zUnitframes", function ()
 					this.healthbar:SetStatusBarColor(0,1,0)
 				elseif (happiness == 2) then
 					this.healthbar:SetStatusBarColor(1,1,0)
-				else 
+				else
 					this.healthbar:SetStatusBarColor(1,0,0)
 				end
 			end
 		end
-		
+
 		if(C.unitframes.hidepettext == "1") then
 			PetFrame.healthbar.TextString:Hide();
 			PetFrame.manabar.TextString:Hide();
 		end
 	end
 
-	function zTextStatusBar_UpdateTextString(textStatusBar)	
+	function zTextStatusBar_UpdateTextString(textStatusBar)
 		if ( not textStatusBar ) then
 			textStatusBar = this;
 		end
@@ -175,17 +175,17 @@ zUI:RegisterComponent("zUnitframes", function ()
 		if (C.unitframes.classportraits == "1") then
 			UnitFramesImproved_ClassPortraits();
 		end
-		
+
 		if(C.unitframes.compactmode == "1") then
 			PlayerName:SetPoint("CENTER", PlayerFrameHealthBar, "Center", C.unitframes.nametextx + 3, C.unitframes.nametexty + 6);
-			TargetName:SetPoint("CENTER", TargetFrameHealthBar, "Center", -C.unitframes.nametextx + 3, C.unitframes.nametexty + 6); 
+			TargetName:SetPoint("CENTER", TargetFrameHealthBar, "Center", -C.unitframes.nametextx + 3, C.unitframes.nametexty + 6);
 		else
 			PlayerName:SetPoint("CENTER", PlayerFrameHealthBar, "Center", C.unitframes.nametextx + 3, C.unitframes.nametexty + 1); -- y = +6
-			TargetName:SetPoint("CENTER", TargetFrameHealthBar, "Center", -C.unitframes.nametextx + 3, C.unitframes.nametexty + 1); 
+			TargetName:SetPoint("CENTER", TargetFrameHealthBar, "Center", -C.unitframes.nametextx + 3, C.unitframes.nametexty + 1);
 		end
 
 		TargetofTargetName:SetPoint("BOTTOMLEFT", 42, -2);
-		
+
 
 		if(C.unitframes.nameoutline == "1") then
 			PlayerName:SetFont("Fonts\\FRIZQT__.TTF", C.unitframes.namefontsize, "OUTLINE");
@@ -193,7 +193,7 @@ zUI:RegisterComponent("zUnitframes", function ()
 			TargetofTargetName:SetFont("Fonts\\FRIZQT__.TTF", C.unitframes.namefontsize - 1, 'OUTLINE');
 			PetName:SetFont("Fonts\\FRIZQT__.TTF", C.unitframes.namefontsize - 1, "OUTLINE");
 
-			PlayerFrameHealthBarText:SetFont(STANDARD_TEXT_FONT, C.unitframes.valuefontsize, 'OUTLINE'); 
+			PlayerFrameHealthBarText:SetFont(STANDARD_TEXT_FONT, C.unitframes.valuefontsize, 'OUTLINE');
 			PlayerFrameManaBarText:SetFont(STANDARD_TEXT_FONT, C.unitframes.valuefontsize, 'OUTLINE');
 			--if class == 'DRUID' then
 			--	emtext:SetFont(STANDARD_TEXT_FONT, C.unitframes.valuefontsize, 'OUTLINE')
@@ -224,9 +224,9 @@ zUI:RegisterComponent("zUnitframes", function ()
 	function zUI.zUnitframes.Style_PlayerFrame()
 		if (C.unitframes.compactmode == "0") then
 			if (C.global.darkmode == "0") then
-				PlayerFrameTexture:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\UI-TargetingFrame");
+				PlayerFrameTexture:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\UI-TargetingFrame");
 			else
-				PlayerFrameTexture:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\darkUI-TargetingFrame");
+				PlayerFrameTexture:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\darkUI-TargetingFrame");
 			end
 			PlayerFrameHealthBar:SetWidth(119);
 			PlayerFrameHealthBar:SetHeight(29);
@@ -236,9 +236,9 @@ zUI:RegisterComponent("zUnitframes", function ()
 			PlayerFrameManaBarText:SetPoint("CENTER",50,-8);
 		else
 			if (C.global.darkmode == "0") then
-				PlayerFrameTexture:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\compactUI-TargetingFrame");
+				PlayerFrameTexture:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\compactUI-TargetingFrame");
 			else
-				PlayerFrameTexture:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\DarkCompactUI-TargetingFrame");
+				PlayerFrameTexture:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\DarkCompactUI-TargetingFrame");
 			end
 			PlayerFrameBackground:SetPoint("TOPLEFT",106,-24);
 			PlayerFrameBackground:SetHeight(30);
@@ -249,17 +249,17 @@ zUI:RegisterComponent("zUnitframes", function ()
 			PlayerFrameManaBarText:SetPoint("CENTER",50,3);
 		end
 		if (C.unitframes.statusglow == "1") then
-			PlayerStatusTexture:SetTexture("Interface\\Addons\\zUI\\img\\unitframe\\UI-Player-Status");	
+			PlayerStatusTexture:SetTexture("Interface\\Addons\\Rey-UI\\img\\unitframe\\UI-Player-Status");
 		else
 			PlayerStatusTexture:SetTexture(nil);
-		end	
+		end
 	end
 
 	function zUI.zUnitframes.Style_TargetFrame(unit)
 		local classification = UnitClassification("target");
 		--if (GetCVar("ufiCompactMode") == "1") then
 		TargetDeadText:SetText()
-		if (C.unitframes.compactmode == "1") then 
+		if (C.unitframes.compactmode == "1") then
 			TargetFrameBackground:SetHeight(30);
 			TargetFrameHealthBar:SetHeight(20);
 			TargetFrameHealthBar:SetPoint("TOPLEFT",6,-22);
@@ -273,7 +273,7 @@ zUI:RegisterComponent("zUnitframes", function ()
 			TargetFrameManaBar:SetPoint("TOPLEFT",6,-51);
 			TargetDeadText:SetPoint("CENTER",-50,6);
 			TargetFrameNameBackground:Hide();
-			
+
 			TargetFrameHealthBar:SetWidth(119);
 			TargetFrameHealthBar.lockColor = true;
 		end
@@ -284,9 +284,9 @@ zUI:RegisterComponent("zUnitframes", function ()
 			PetFrameTexture:SetTexCoord(1, 0, 0, 1)
 			PetFrameTexture:ClearAllPoints()
 			PetFrameTexture:SetPoint("BOTTOMRIGHT", PlayerFrame, "BOTTOMRIGHT", -104, -28)
-			PetPortrait:ClearAllPoints() 
+			PetPortrait:ClearAllPoints()
 			PetPortrait:SetPoint("BOTTOMRIGHT", PetFrame, "BOTTOMRIGHT", -86, 8)
-			PetAttackModeTexture:ClearAllPoints() 
+			PetAttackModeTexture:ClearAllPoints()
 			PetAttackModeTexture:SetPoint("BOTTOMRIGHT", PetFrame, "BOTTOMRIGHT", -46, -22)
 			PetFrameHealthBar:ClearAllPoints()
 			PetFrameHealthBar:SetWidth(45)
@@ -322,14 +322,14 @@ zUI:RegisterComponent("zUnitframes", function ()
 		if (C.unitframes.classportraits == "1") then
 			local function log(msg) DEFAULT_CHAT_FRAME:AddMessage(msg) end -- alias for convenience
 			local ClassPortraits = CreateFrame("Frame", "zClassPortraits", UIParent);
-			local iconPath="Interface\\Addons\\zUI\\img\\UI-CLASSES-CIRCLES.tga"
+			local iconPath="Interface\\Addons\\Rey-UI\\img\\UI-CLASSES-CIRCLES.tga"
 
-			--local CLASS_BUTTONS = { ["HUNTER"] = {0,0.25,0.25,0.5}, ["WARRIOR"] = {0,0.25,0,0.25}, ["ROGUE"] = {0.5,0.75,0,0.25}, 
-			--						["MAGE"] = {0.25,0.5,0,0.25}, ["PRIEST"] = {0.50,0.75,0.25,0.5}, ["WARLOCK"] = {0.75,1,0.25,0.5}, 
+			--local CLASS_BUTTONS = { ["HUNTER"] = {0,0.25,0.25,0.5}, ["WARRIOR"] = {0,0.25,0,0.25}, ["ROGUE"] = {0.5,0.75,0,0.25},
+			--						["MAGE"] = {0.25,0.5,0,0.25}, ["PRIEST"] = {0.50,0.75,0.25,0.5}, ["WARLOCK"] = {0.75,1,0.25,0.5},
 			--						["DRUID"] = {0.75,1,0,0.25}, ["SHAMAN"] = {0.25,0.50,0.25,0.5}, ["PALADIN"] = {0,0.25,0.5,0.75} }
 			-- copied from TBC Client 2.4.3
-			local CLASS_BUTTONS = { ["HUNTER"] = {0,0.25,0.25,0.5}, ["WARRIOR"] = {0,0.25,0,0.25}, ["ROGUE"] = {0.49609375,0.7421875,0,0.25}, 
-									["MAGE"] = {0.25,0.49609375,0,0.25}, ["PRIEST"] = {0.49609375,0.7421875,0.25,0.5}, ["WARLOCK"] = {0.7421875,0.98828125,0.25,0.5}, 
+			local CLASS_BUTTONS = { ["HUNTER"] = {0,0.25,0.25,0.5}, ["WARRIOR"] = {0,0.25,0,0.25}, ["ROGUE"] = {0.49609375,0.7421875,0,0.25},
+									["MAGE"] = {0.25,0.49609375,0,0.25}, ["PRIEST"] = {0.49609375,0.7421875,0.25,0.5}, ["WARLOCK"] = {0.7421875,0.98828125,0.25,0.5},
 									["DRUID"] = {0.7421875,0.98828125,0,0.25}, ["SHAMAN"] = {0.25,0.49609375,0.25,0.5}, ["PALADIN"] = {0,0.25,0.5,0.75} }
 
 			local partyFrames = {
@@ -338,7 +338,7 @@ zUI:RegisterComponent("zUnitframes", function ()
 				[3] = PartyMemberFrame3,
 				[4] = PartyMemberFrame4,
 			}
-			
+
 			hooksecurefunc("SetPortraitTexture", function()
 			--ClassPortraits:SetScript("OnEvent", function()
 				if(this == PlayerFrame) then
@@ -385,7 +385,7 @@ zUI:RegisterComponent("zUnitframes", function ()
 
 	hooksecurefunc("HealthBar_OnValueChanged",zHealthBar_OnValueChanged,true); -- can be after orig..
 	--hooksecurefunc("TargetFrame_OnUpdate",zTargetFrame_OnUpdate,true); --run after default. --worried about this, YES IT WAS A BAD IDEA
-	hooksecurefunc("TargetFrame_CheckFaction",zTargetFrame_OnUpdate,true); --run after default. 
+	hooksecurefunc("TargetFrame_CheckFaction",zTargetFrame_OnUpdate,true); --run after default.
 	hooksecurefunc("TargetFrame_CheckClassification",zTargetFrame_CheckClassification,true);
 	hooksecurefunc("PetFrame_OnUpdate",zPetFrame_OnUpdate,true); --run after default.
 	hooksecurefunc("TextStatusBar_UpdateTextString",zTextStatusBar_UpdateTextString, true);
@@ -428,13 +428,13 @@ zUI:RegisterComponent("zUnitframes", function ()
             v:SetPoint('CENTER', TargetFrame, v:GetName() == 'zTargetPowerText' and -26 or -75, -3)
         end
 	end
-    
+
 	zMobHealthFrame:RegisterEvent("UNIT_HEALTH");
 	zMobHealthFrame:RegisterEvent("UNIT_MANA");
 	zMobHealthFrame:RegisterEvent("PLAYER_TARGET_CHANGED");
 
 	zMobHealthFrame:SetScript("OnEvent", function()
-	
+
 		if (event == "UNIT_HEALTH") then
 			if arg1 == "target" then zUI.MobHealth:HealthUpdate() end
 		elseif (event == "UNIT_MANA") then
@@ -458,7 +458,7 @@ zUI:RegisterComponent("zUnitframes", function ()
 
         local percent = math.floor(v/max*100)
         local string  = zTargetHealthText
-        
+
         --if MH3BlizzConfig.healthAbs then
             if max == 100 then
                 -- Do nothing!
@@ -466,7 +466,7 @@ zUI:RegisterComponent("zUnitframes", function ()
                 v = math.floor(v)
             end
         --end
-		-- FOR COLOR CHANGING HP 
+		-- FOR COLOR CHANGING HP
         if (C.unitframes.coloredtext == "1") then
 			zGradient(v, string, 0, max)
 		end
@@ -475,7 +475,7 @@ zUI:RegisterComponent("zUnitframes", function ()
                 string:SetText(percent..'%')
             else
 				if (C.unitframes.percentages == "1") then
-					string:SetText(true_format(v)..'/'..true_format(max)..'  - '..percent..'%') -- — 
+					string:SetText(true_format(v)..'/'..true_format(max)..'  - '..percent..'%') -- —
 				else
 					string:SetText(true_format(v)..'/'..true_format(max))
 				end
@@ -490,13 +490,13 @@ zUI:RegisterComponent("zUnitframes", function ()
     end
 
 	function zUI.MobHealth:PowerUpdate()
-	
+
         local _, class = UnitClass'target'
 		local pp	   = UnitPowerType'target'
         local v, max   = UnitMana'target', UnitManaMax'target'
         local percent  = math.floor(v/max*100)
         local string   = zTargetPowerText
-        
+
         if max == 0 or cur == 0 or percent == 0 then string:SetText() return end
         v = math.floor(v)
 		-- FOR COLOR CHANGING MP
@@ -531,12 +531,12 @@ zUI:RegisterComponent("zUnitframes", function ()
 
 	local f = CreateFrame'Frame'
 
-    f:RegisterEvent'CVAR_UPDATE' 
-	f:RegisterEvent'PLAYER_ENTERING_WORLD' 
+    f:RegisterEvent'CVAR_UPDATE'
+	f:RegisterEvent'PLAYER_ENTERING_WORLD'
 	f:RegisterEvent'ADDON_LOADED'
-	
+
     f:SetScript('OnEvent', function()
-		
+
         if arg1 == 'STATUS_BAR_TEXT' or event == 'PLAYER_ENTERING_WORLD' then
 			if (MobHealth3BlizzardHealthText or MobHealth3BlizzardPowerText) then
 				MobHealth3BlizzardHealthText:Hide();
@@ -552,7 +552,7 @@ zUI:RegisterComponent("zUnitframes", function ()
 			else
 				zTargetHealthText:Show() zTargetPowerText:Show()
 			end
-			
+
         elseif(event == "ADDON_LOADED") then
 			if (arg1 == "MobHealth") then
 				if (MobHealth3BlizzardHealthText or MobHealth3BlizzardPowerText) then
@@ -562,7 +562,7 @@ zUI:RegisterComponent("zUnitframes", function ()
 			end
 
 		end
-		
+
     end)
 
 	-- Added for TurtleWoW forces their own status text on target frame
@@ -570,11 +570,11 @@ zUI:RegisterComponent("zUnitframes", function ()
 		if (TargetHPText) then
 			TargetHPText:Hide()
 		end
-		
+
 		if (TargetHPPercText) then
 			TargetHPPercText:Hide()
 		end
-		
+
 		return
 	end,true)
 

@@ -1,9 +1,9 @@
 -- Credits to Shagu, pfUI
 zUI:RegisterComponent("zNameplates", function ()
-	
+
 	NAMEPLATE_OBJECTORDER = { "border", "glow", "name", "level", "levelicon",
 	"raidicon" }
-	
+
 	local font = STANDARD_TEXT_FONT
 	local font_size = C.nameplates.font_size
 
@@ -20,7 +20,7 @@ zUI:RegisterComponent("zNameplates", function ()
 	zUI.nameplates.scanner:SetScript("OnUpdate", function()
 	parentCount = WorldFrame:GetNumChildren()
 	if initialized < parentCount then
-		
+
 		childs = { WorldFrame:GetChildren() }
 
 		for i=initialized + 1, parentCount do
@@ -137,7 +137,7 @@ zUI:RegisterComponent("zNameplates", function ()
 		else
 			this.healthbar:SetStatusBarTexture(ZUI_ORIG_TEXTURE);
 		end
-		
+
 		this.healthbar:ClearAllPoints()
 		--this.healthbar:SetPoint("TOP", this.name, "BOTTOM", 0, -3)
 		this.healthbar:SetPoint("TOP", this.nameplate, "TOP", 0, -14)
@@ -145,7 +145,7 @@ zUI:RegisterComponent("zNameplates", function ()
 		this.healthbar:SetHeight(C.nameplates.heighthealth)
 		zSkin(this.healthbar); -- square
 		zSkinColor(this.healthbar, 0.4, 0.4, 0.4);
-		
+
 		if not this.healthbar.bg then
 			this.healthbar.bg = this.healthbar:CreateTexture(nil, "BORDER")
 			--this.healthbar.bg:SetTexture(0,0,0,0.90)
@@ -186,7 +186,7 @@ zUI:RegisterComponent("zNameplates", function ()
 		this.raidicon:SetHeight(C.nameplates.raidiconsize)
 		this.raidicon:SetPoint("CENTER", this.healthbar, "CENTER", 0, -5)
 		this.raidicon:SetDrawLayer("OVERLAY")
-		this.raidicon:SetTexture("Interface\\AddOns\\zUI\\img\\raidicons")
+    this.raidicon:SetTexture("Interface\\AddOns\\Rey-UI\\img\\raidicons")
 
 		-- add debuff frames
 		if C.nameplates.showdebuffs == "1" then
@@ -218,7 +218,7 @@ zUI:RegisterComponent("zNameplates", function ()
 		-- combopoints
 		if C.nameplates.cpdisplay == "1" then
 			local combo_size = 12
-			
+
 			if not this.combopoints then
 				this.combopoints = CreateFrame("Frame", nil, this.nameplate)
 				for point=1, 5 do
@@ -229,10 +229,10 @@ zUI:RegisterComponent("zNameplates", function ()
 						this.combopoints["combopoint" .. point]:SetHeight(combo_size)
 					end
 					--CreateBackdrop(this.combopoints["combopoint" .. point])
-					
+
 					--this.combopoints["combopoint" .. point]:SetPoint("BOTTOMRIGHT", this.nameplate, "BOTTOMRIGHT", -(point - 1) * (combo_size + C.appearance.border.default*3) - offset, -C.appearance.border.default*3)
 					this.combopoints["combopoint" .. point]:SetPoint("TOPLEFT", this.nameplate, "TOPLEFT", (point + 1) * (combo_size / 2 + C.appearance.border.default*3) + 18 , C.appearance.border.default*3 - 16 + C.nameplates.combo_y_offset)
-					
+
 					local bg = this.combopoints["combopoint" .. point]:CreateTexture(nil, "BACKGROUND")
 					bg:SetTexture("Interface\\ComboFrame\\ComboPoint");
 					bg:SetTexCoord(0,0.375,0,1);
@@ -241,7 +241,7 @@ zUI:RegisterComponent("zNameplates", function ()
 					bg:SetHeight(16);
 					bg:SetPoint("TOPLEFT", this.combopoints["combopoint" .. point],0,0)
 					bg:SetVertexColor(0.5,0.5,0.5,1);
-					
+
 					local tex = this.combopoints["combopoint" .. point]:CreateTexture(nil, "ARTWORK")
 					tex:SetTexture("Interface\\ComboFrame\\ComboPoint");
 					tex:SetTexCoord(0.375,0.5625,0,1);
@@ -289,7 +289,7 @@ zUI:RegisterComponent("zNameplates", function ()
 				else
 					this.healthbar.castbar:SetStatusBarTexture(ZUI_ORIG_TEXTURE);
 				end
-				
+
 
 				--strsplit(",", C.appearance.castbar[(channel and "channelcolor" or "castbarcolor")])
 				--this.healthbar.castbar:SetStatusBarColor(.9,.8,0,1)
@@ -347,7 +347,7 @@ zUI:RegisterComponent("zNameplates", function ()
 				this.healthbar.castbar.icon:SetWidth(C.nameplates.heightcast + 4 + C.nameplates.heighthealth)
 				this.healthbar.castbar.icon:SetHeight(C.nameplates.heightcast + 4 + C.nameplates.heighthealth)
 				--this.healthbar.castbar.icon.bg = this.healthbar.castbar:CreateFrame(nil, "BACKGROUND")
-				
+
 				this.healthbar.castbar.border = CreateFrame("StatusBar", nil, this.healthbar.castbar)
 				--this.healthbar.castbar = CreateFrame("StatusBar", nil, this.healthbar)
 				--this.healthbar.castbar.icon.bg:SetTexture(0,0,0,0.90)
@@ -358,7 +358,7 @@ zUI:RegisterComponent("zNameplates", function ()
 
 				zSkin(this.healthbar.castbar.border); -- square
 				zSkinColor(this.healthbar.castbar.border, 0.4, 0.4, 0.4);
-				
+
 			end
 		end
 
@@ -384,7 +384,7 @@ zUI:RegisterComponent("zNameplates", function ()
 	end
 
 	function zUI.nameplates.OnUpdate()
-		
+
 		if not this.setup then zUI.nameplates:OnShow() return end
 
 		local healthbar = this.healthbar
@@ -429,20 +429,20 @@ zUI:RegisterComponent("zNameplates", function ()
 			this.nameplate:EnableMouse(not mouseEnabled)
 		end
 
-		-- level elite indicator 
+		-- level elite indicator
 		-- TODO make nice change
 		if this.needEliteUpdate and uelite then
 			if level:GetText() ~= nil then
 				if uelite == "elite" then
 					level:SetText(level:GetText() .. "+")
-					--zSkinColor(healthbar, 0.4, 0.4, 0.4); 
-					zSkinColor(healthbar, 1, 1, 0); 
+					--zSkinColor(healthbar, 0.4, 0.4, 0.4);
+					zSkinColor(healthbar, 1, 1, 0);
 				elseif uelite == "rareelite" then
 					level:SetText(level:GetText() .. "R+")
-					zSkinColor(healthbar, 1, 1, 1); 
+					zSkinColor(healthbar, 1, 1, 1);
 				elseif uelite == "rare" then
 					level:SetText(level:GetText() .. "R")
-					zSkinColor(healthbar, 1, 1, 1); 
+					zSkinColor(healthbar, 1, 1, 1);
 				end
 			end
 			this.needEliteUpdate = nil
@@ -468,7 +468,7 @@ zUI:RegisterComponent("zNameplates", function ()
 				healthbar.r, healthbar.g, healthbar.b, healthbar.a = 1, 1, .1, .95 -- 1, 1, .3, .95 yellow
 			elseif ( blue > 0.9 and red == 0 and green == 0 ) then
 				healthbar.reaction = 2
-				healthbar.r, healthbar.g, healthbar.b, healthbar.a = .2, .6, 1, .95 
+				healthbar.r, healthbar.g, healthbar.b, healthbar.a = .2, .6, 1, .95
 			elseif red == 0 and green > 0.99 and blue == 0 then
 				healthbar.reaction = 3
 				healthbar.r, healthbar.g, healthbar.b, healthbar.a = .3, 1, 0, .95 -- .6, 1, 0, .9 green
@@ -691,7 +691,7 @@ zUI:RegisterComponent("zNameplates", function ()
 	zUI.nameplates:RegisterEvent("UNIT_AURA")
 	zUI.nameplates:SetScript("OnEvent", function()
 		if not arg1 or arg1 == "target" then
-            
+
 			zUI.nameplates.debuffs = {}
 			for i = 1, 16 do
 				if not UnitDebuff("target", i) then return end
