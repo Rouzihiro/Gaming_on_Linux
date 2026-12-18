@@ -7,7 +7,7 @@ zUI:RegisterComponent("zRaid", function ()
 
 --local sb = "Interface\\TargetingFrame\\UI-StatusBar"
 
-local sb = "Interface\\AddOns\\zUI\\img\\bar"
+local sb = "Interface\\AddOns\\Rey-UI\\img\\bar"
 local bg = {bgFile = [[Interface\Tooltips\UI-Tooltip-Background]],}
 local f  = CreateFrame'Frame'
 local xx = 4

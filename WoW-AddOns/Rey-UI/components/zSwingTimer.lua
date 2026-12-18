@@ -18,7 +18,7 @@ zUI:RegisterComponent("zSwingTimer", function ()
 	SP_ST_FrameTime:SetPoint("CENTER",0,0)
 	SP_ST_FrameTime:SetWidth(200);
 	SP_ST_FrameTime:SetHeight(10);
-	--SP_ST_FrameTime:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtSmallLeft")
+	--SP_ST_FrameTime:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtSmallLeft")
 	--zUI.zBars.ActionBarArtSmall.left:SetWidth(512);
 	--zUI.zBars.ActionBarArtSmall.left:SetHeight(128);
 

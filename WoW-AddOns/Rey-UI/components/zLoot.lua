@@ -625,14 +625,14 @@ zUI:RegisterComponent("zLoot", function ()
 		frame.name:SetFont(STANDARD_TEXT_FONT, 10, "OUTLINE")
 
 		--frame.rarity = frame:CreateTexture(nil, "ARTWORK")
-		--frame.rarity:SetTexture"Interface\\AddOns\\zUI\\img\\bar"
+		--frame.rarity:SetTexture"Interface\\AddOns\\Rey-UI\\img\\bar"
 		--frame.rarity:SetPoint("LEFT", frame.ficon, "RIGHT", 0, 0)
 		--frame.rarity:SetPoint("RIGHT", frame)
 		--frame.rarity:SetAlpha(.15)
 		--frame.rarity:SetAllPoints(frame)
 
 		frame.hover = frame:CreateTexture(nil, "ARTWORK")
-		frame.hover:SetTexture"Interface\\AddOns\\zUI\\img\\bar"
+		frame.hover:SetTexture"Interface\\AddOns\\Rey-UI\\img\\bar"
 		frame.hover:SetPoint("LEFT", frame.ficon, "RIGHT", 0, 0)
 		frame.hover:SetPoint("RIGHT", frame)
 		frame.hover:SetAlpha(.15)

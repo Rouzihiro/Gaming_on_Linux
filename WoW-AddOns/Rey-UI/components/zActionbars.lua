@@ -48,15 +48,15 @@ zUI:RegisterComponent("zActionbars", function ()
 		zUI.zBars.ActionBarArtLarge.right:SetHeight(128);
 		
 		if (C.actionbars.endcap == "1") then
-			zUI.zBars.ActionBarArtSmall.left:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtSmallLeft")
-			zUI.zBars.ActionBarArtSmall.right:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtSmallRight")
-			zUI.zBars.ActionBarArtLarge.left:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtLargeLeft")
-			zUI.zBars.ActionBarArtLarge.right:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtLargeRight")
+			zUI.zBars.ActionBarArtSmall.left:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtSmallLeft")
+			zUI.zBars.ActionBarArtSmall.right:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtSmallRight")
+			zUI.zBars.ActionBarArtLarge.left:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtLargeLeft")
+			zUI.zBars.ActionBarArtLarge.right:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtLargeRight")
 		else
-			zUI.zBars.ActionBarArtSmall.left:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtSmallLeftNoGryph")
-			zUI.zBars.ActionBarArtSmall.right:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtSmallRightNoGryph")
-			zUI.zBars.ActionBarArtLarge.left:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtLargeLeftNoGryph")
-			zUI.zBars.ActionBarArtLarge.right:SetTexture("Interface\\Addons\\zUI\\img\\ActionBarArtLargeRightNoGryph")
+			zUI.zBars.ActionBarArtSmall.left:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtSmallLeftNoGryph")
+			zUI.zBars.ActionBarArtSmall.right:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtSmallRightNoGryph")
+			zUI.zBars.ActionBarArtLarge.left:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtLargeLeftNoGryph")
+			zUI.zBars.ActionBarArtLarge.right:SetTexture("Interface\\Addons\\Rey-UI\\img\\ActionBarArtLargeRightNoGryph")
 		end
 
 		zUI.zBars.ActionBarArtLarge:Hide();
@@ -579,7 +579,7 @@ zUI:RegisterComponent("zActionbars", function ()
 	zUI.zBars.mma:SetHeight(128)
 	zUI.zBars.mma:SetPoint("BOTTOMRIGHT",0,0)
 	zUI.zBars.mma.t = zUI.zBars.mma:CreateTexture(nil,"BACKGROUND")
-	zUI.zBars.mma.t:SetTexture("Interface\\Addons\\zUI\\img\\MicroMenuArt8Slot")
+	zUI.zBars.mma.t:SetTexture("Interface\\Addons\\Rey-UI\\img\\MicroMenuArt8Slot")
 	zUI.zBars.mma.t:SetAllPoints(zUI.zBars.mma)
 	if (C.global.darkmode == "1") then zUI.zBars.mma.t:SetVertexColor(0.2, 0.2, 0.2) end
 

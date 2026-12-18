@@ -15,9 +15,9 @@ zMiniMapButtonFrame:RegisterEvent("VARIABLES_LOADED");
 zMiniMapButtonFrame.Button = CreateFrame("Button", "zMiniMapButton", zMiniMapButtonFrame);
 zMiniMapButton:SetAllPoints(zMiniMapButtonFrame);
 
---zMiniMapButton:SetNormalTexture("Interface\\AddOns\\zUI\\img\\minibutton\\zUIMapButton3");
-zMiniMapButton:SetNormalTexture("Interface\\AddOns\\zUI\\img\\zUIMapButton-Up3");
-zMiniMapButton:SetPushedTexture("Interface\\AddOns\\zUI\\img\\zUIMapButton-Down");
+--zMiniMapButton:SetNormalTexture("Interface\\AddOns\\Rey-UI\\img\\minibutton\\zUIMapButton3");
+zMiniMapButton:SetNormalTexture("Interface\\AddOns\\Rey-UI\\img\\zUIMapButton-Up3");
+zMiniMapButton:SetPushedTexture("Interface\\AddOns\\Rey-UI\\img\\zUIMapButton-Down");
 zMiniMapButton:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight");
 
 zMiniMapButtonFrame:SetScript("OnEvent", function()
@@ -800,9 +800,9 @@ end
 
             local faction = UnitFactionGroup("player");
 			if(faction) then
-				this.logo:SetTexture("Interface\\AddOns\\zUI\\img\\"..faction.."-Logo")
+				this.logo:SetTexture("Interface\\AddOns\\Rey-UI\\img\\"..faction.."-Logo")
 			else
-				this.logo:SetTexture("Interface\\AddOns\\zUI\\img\\Horde-Logo")
+				this.logo:SetTexture("Interface\\AddOns\\Rey-UI\\img\\Horde-Logo")
 			end
 			this.logo:SetWidth(128)
 			this.logo:SetHeight(128)
