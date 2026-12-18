@@ -208,7 +208,7 @@ zUI.backdrop_hover = {
 	insets = {left = -1, right = -1, top = -1, bottom = -1},
 }
 
---ZUI_FLAT_TEXTURE   = [[Interface\AddOns\zUI\img\name]]
+--ZUI_FLAT_TEXTURE   = [[Interface\AddOns\Rey-UI\img\name]]
 ZUI_FLAT_TEXTURE   = [[Interface\BUTTONS\WHITE8X8]]
 ZUI_ORIG_TEXTURE   = [[Interface\TargetingFrame\UI-StatusBar.blp]]
 
