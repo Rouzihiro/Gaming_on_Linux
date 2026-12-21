@@ -245,7 +245,7 @@ zUI:RegisterSkin("Theme", function () --modui inspired
 				--> SetWidth .....
 				v.Material = v:CreateTexture(nil, 'OVERLAY', nil, 7)
 
-				v.Material:SetTexture("Interface\\AddOns\\zUI\\img\\QuestBG_" .. getFaction())
+				v.Material:SetTexture("Interface\\AddOns\\Rey-UI\\img\\QuestBG_" .. getFaction())
 
 				v.Material:SetWidth(512)
 				v.Material:SetHeight(446)
@@ -267,7 +267,7 @@ zUI:RegisterSkin("Theme", function () --modui inspired
 		MailFrame.Material:SetVertexColor(.9, .9, .9)
 
 		MailFrame:SetScript('OnShow', function()
-			MailFrame.Material:SetTexture("Interface\\AddOns\\zUI\\img\\QuestBG_" .. getFaction())
+			MailFrame.Material:SetTexture("Interface\\AddOns\\Rey-UI\\img\\QuestBG_" .. getFaction())
 		end)
 
 		if SendMailPackageButton then
@@ -332,7 +332,7 @@ zUI:RegisterSkin("Theme", function () --modui inspired
 					--> SetWidth .....
 					v.Material = v:CreateTexture(nil, 'OVERLAY', nil, 7)
 
-					v.Material:SetTexture("Interface\\AddOns\\zUI\\img\\QuestBG_" .. getFaction())
+					v.Material:SetTexture("Interface\\AddOns\\Rey-UI\\img\\QuestBG_" .. getFaction())
 
 					v.Material:SetWidth(511)
 					v.Material:SetHeight(418)
@@ -355,7 +355,7 @@ zUI:RegisterSkin("Theme", function () --modui inspired
 			local qlFrameY = QuestLogDetailScrollChildFrame:GetHeight() + 101
 
 			QuestLogDetailScrollFrame:SetScript('OnShow', function()
-				qlMaterial:SetTexture("Interface\\AddOns\\zUI\\img\\QuestBG_" .. getFaction())
+				qlMaterial:SetTexture("Interface\\AddOns\\Rey-UI\\img\\QuestBG_" .. getFaction())
 			end)
 
 			qlMaterial:SetWidth(qlFrameX)
@@ -403,7 +403,7 @@ zUI:RegisterSkin("Theme", function () --modui inspired
 
 				SpellBookFrame.Material = SpellBookFrame:CreateTexture(nil, 'OVERLAY', nil, 7)
 
-				SpellBookFrame.Material:SetTexture("Interface\\AddOns\\zUI\\img\\QuestBG_" .. getFaction())
+				SpellBookFrame.Material:SetTexture("Interface\\AddOns\\Rey-UI\\img\\QuestBG_" .. getFaction())
 				SpellBookFrame.Material:SetWidth(544) -- 300
 				SpellBookFrame.Material:SetHeight(445) -- 336
 				SpellBookFrame.Material:SetPoint('TOPLEFT', SpellBookFrame, 22, -74)
