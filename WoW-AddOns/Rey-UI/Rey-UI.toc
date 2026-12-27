@@ -2,9 +2,9 @@
 ## Title: |cffffd200Rey|cff808080UI
 ## Author: Rey, Ko0zi, Shagu, Modernist, Shirsig and Road-block
 ## Notes: A UI that aims to preserve the blizzard look/design but with a modern touch and with some nice features added.
-## Version: 0.3.3
-## SavedVariables: zUI_profiles, zUI_addon_profiles, zUI_cache
-## SavedVariablesPerCharacter: zUI_config, zUI_init, zUI_playerDB
+## Version: 0.3.4
+## SavedVariables: zUI_profiles, zUI_addon_profiles, zUI_cache, TurtleMail_AutoCompleteNames
+## SavedVariablesPerCharacter: zUI_config, zUI_init, zUI_playerDB, TurtleMail_To, TurtleMail_Point, TurtleMail_Log
 ## OptionalDeps: FocusFrame
 
 # main
@@ -27,6 +27,10 @@ libs\libspell.lua
 libs\libcast.lua
 libs\libdebuff.lua
 libs\libunitscan.lua
+libs\TurtleMail\localization.lua
+libs\TurtleMail\Calendar.lua
+libs\TurtleMail\TurtleMail.lua
+libs\TurtleMail\TurtleMail.xml
 
 # components
 components\zOptions.lua
@@ -62,6 +66,7 @@ components\zRoll.lua
 components\zRaid.lua
 components\zEnergy.lua
 components\zTurtleCompatibility.lua
+components\zTurtleMail.lua
 
 # skins
 skins\actionbuttons.lua
